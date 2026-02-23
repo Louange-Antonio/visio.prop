@@ -35,7 +35,8 @@
         }
 
         /* Header & Navigation (matching index) */
-        header {
+     header {
+            background-color: var(--light-color);
             background-color: var(--primary-color);
             box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
             position: fixed;
@@ -48,17 +49,18 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 0;
+            /* padding: 20px 0; */
         }
 
-        .logo {
-            padding: 0;
-            margin: 0;
+         /* .logo{
+            padding: 0%;
+            margin: 0%;
+         } */
+        .logo img{
+            width: 60px;
+            height: 60px;
         }
-        .logo img {
-            width: 50px;
-            height: 50px;
-        }
+
 
         nav ul {
             display: flex;
@@ -102,8 +104,8 @@
             justify-content: center;
             text-align: center;
             color: var(--light-color);
-            margin-top: 80px;
-            margin-bottom: 60px;
+            /* margin-top: 80px;
+            margin-bottom: 60px; */
         }
 
         .page-header h1 {
@@ -334,9 +336,9 @@
             border-top: 1px solid #ddd;
         }
 
-        /* Footer (matching index) */
+     /* Footer */
         footer {
-            background-color: var(--accent-color);
+            background-color: var(--primary-color);
             color: var(--light-color);
             padding: 60px 0 30px;
         }
@@ -353,13 +355,19 @@
             min-width: 250px;
             margin-bottom: 30px;
         }
-
+        .footer-column p{
+            margin: 20px 0;
+            font-size: 12px;
+        }
         .footer-column h3 {
             font-size: 1.3rem;
             margin-bottom: 20px;
             color: var(--secondary-color);
         }
-
+        .footer-column img{
+            width: 200px;
+            height: 200px;
+        }
         .footer-links {
             list-style: none;
         }
@@ -367,7 +375,9 @@
         .footer-links li {
             margin-bottom: 10px;
         }
-
+        .footer-links i {
+            margin-right: 10px;
+        }
         .footer-links a {
             color: rgba(255, 255, 255, 0.7);
             text-decoration: none;
@@ -397,7 +407,8 @@
         }
 
         .social-links a:hover {
-            background-color: var(--primary-color);
+            background-color: var(--light-color);
+            color: var(--primary-color);
         }
 
         .copyright {
@@ -407,7 +418,6 @@
             font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.7);
         }
-
         /* Responsive Design */
         @media (max-width: 768px) {
             .mobile-menu-btn {
@@ -464,6 +474,119 @@
                 padding: 10px 25px;
             }
         }
+    /* =========================
+   MOBILE RESPONSIVE FIXES
+========================= */
+@media (max-width: 768px) {
+
+    header {
+        padding: 10px 0;
+    }
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+        color: white;
+    }
+
+    nav {
+        width: 100%;
+        background-color: var(--primary-color);
+    }
+
+    nav ul li a {
+        color: white;
+    }
+
+    .page-header {
+        height: auto;
+        padding: 120px 0 60px;
+        margin-top: 70px;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+    }
+
+    .page-header p {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    .gallery-filter {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .filter-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 250px;
+    }
+
+    .overlay h3 {
+        font-size: 1.2rem;
+    }
+
+    .overlay p {
+        font-size: 0.85rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .page-header h1 {
+        font-size: 1.7rem;
+    }
+
+    .filter-btn {
+        font-size: 0.9rem;
+        padding: 8px 15px;
+    }
+
+    .gallery-item {
+        height: 220px;
+    }
+
+    .lightbox-content {
+        max-width: 100%;
+        max-height: 70vh;
+    }
+
+    .lightbox-nav {
+        font-size: 2rem;
+    }
+
+    .lightbox-close {
+        font-size: 2.2rem;
+        top: 15px;
+        right: 20px;
+    }
+}
     </style>
 </head>
 <body>
@@ -525,18 +648,20 @@
         <div class="lightbox-caption" id="lightboxCaption"></div>
     </div>
 
-    <!-- Footer (matching index) -->
+   <!-- Footer -->
     <footer id="contact">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <h3>VisioProp Decor</h3>
-                    <p>Creating beautiful, functional spaces for music videos, photoshoots, weddings, and live events.</p>
+                    <img src="images/visioprop-logo.png" alt="">
+                    <!-- <h3>VisioProp Decor</h3> -->
+                    <!-- <p>Creating beautiful, functional spaces for music videos, photoshoots, weddings, and live events.</p> -->
                     <div class="social-links">
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-pinterest"></i></a>
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-houzz"></i></a>
+                        <a href="https://www.instagram.com/visio_prop?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@visio_prop?is_from_webapp=1&sender_device=pc"><i class="fab fa-tiktok"></i></a>
+                        <a href="mailto:visioprops@gmail.com"><i class="far fa-envelope"></i></a>
+                        <a href="https://wa.me/+27 68 410 5830"><i class="fab fa-whatsapp"></i></a>
+                        <!-- <a href="https://www.threads.com/@visio_prop"><i class="fa-brands fa-threads"></i></a> -->
                     </div>
                 </div>
                 
@@ -545,8 +670,8 @@
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="index.html#about">About</a></li>
-                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
@@ -555,14 +680,14 @@
                     <h3>Contact Info</h3>
                     <ul class="footer-links">
                         <li><i class="fas fa-map-marker-alt"></i> 123 Design Street, Creative City</li>
-                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
-                        <li><i class="fas fa-envelope"></i> hello@visioprop.com</li>
+                        <li><i class="fas fa-phone"></i> 068 410 5830</li>
+                        <li><i class="fas fa-envelope"></i> visioprops@gmail.com</li>
                     </ul>
                 </div>
             </div>
             
-            <div class="copyright">
-                <p>&copy; 2023 VisioProp Decor. All rights reserved. Designed with passion.</p>
+           <div class="copyright">
+            <p>&copy; <span id="copyright-year">2026</span> VisioProp Decor. All rights reserved. Designed by Loua.</p>
             </div>
         </div>
     </footer>
