@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Decor | Beautiful Interior Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #8B7355; /* Earthy brown */
+            --secondary-color: #F5F1E8; /* Cream */
+            --accent-color: #4A4A3C; /* Dark gray/green */
+            --light-color: #FFFFFF;
+            --text-color: #333333;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--light-color);
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            /* padding: 20px 0; */
+        }
+
+         /* .logo{
+            padding: 0%;
+            margin: 0%;
+         } */
+        .logo img{
+            width: 60px;
+            height: 60px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--light-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('./images/pexels.jpg');
+           
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light-color);
+            /* margin-top: -180px; */
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--light-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--light-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -10px;
+            left: 15%;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Featured Projects */
+        .featured-projects {
+            background-color: var(--light-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            background-color: white;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .project-link i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+
+        .project-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 400px;
+            object-fit: contain;
+            background-color: var(--secondary-color);
+            display: block;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        /* Services - UPDATED to match your exact offerings */
+        .services {
+            background-color: var(--light-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 40px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            background-color: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .service-card p {
+            color: #666;
+            flex-grow: 1;
+        }
+
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            background: linear-gradient(rgba(74, 74, 60, 0.9), rgba(74, 74, 60, 0.9)), 
+                        url('images/proposal2.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-color);
+            padding: 100px 0;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        .footer-column p{
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        .footer-column img{
+            width: 200px;
+            height: 200px;
+        }
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links i {
+            margin-right: 10px;
+        }
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--light-color);
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 10px 25px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo"><img src="images/visioprop-logo.png" alt="VisioProp Logo"></a>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Bringing Your Vision to Life</h1>
+            <p>From intimate birthdays and weddings to grand celebrations, we design décor that brings your vision to life.</p>
+            <a href="gallery.html" class="btn">View My Work</a>
+            <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="featured-projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Projects</h2>
+                <p>A preview of some of my recent decor projects. Visit the gallery to see the complete collection.</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/musicshoot2.jpeg" alt="Music Video Set">
+                    </div>
+                    <div class="project-info">
+                        <h3>Music Video Set</h3>
+                        <p>Elegant neutral palette with organic textures and custom furniture pieces.</p>
+                        <a href="gallery.html#music" class="project-link">View More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/photoshoot1.PNG" alt="Photoshoot Setup">
+                    </div>
+                    <div class="project-info">
+                        <h3>Photoshoots</h3>
+                        <p>Sophisticated commercial space with custom furnishings and lighting design.</p>
+                        <a href="gallery.html#photoshoot" class="project-link">View More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Wedding Reception">
+                    </div>
+                    <div class="project-info">
+                        <h3>Wedding Reception</h3>
+                        <p>Romantic floral arrangements and lighting for a memorable event.</p>
+                        <a href="gallery.html#weddings" class="project-link">View More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div> -->
+
+                 <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/birthday3.jpeg" alt="Birthday Parties">
+                    </div>
+                    <div class="project-info">
+                        <h3>Birthday Parties</h3>
+                        <p>Fun, vibrant themes and decor that make your celebration unforgettable.</p>
+                        <a href="gallery.html#birthdays" class="project-link">View More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                 <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/proposal1.jpeg" alt="Proposal Setup">
+                    </div>
+                    <div class="project-info">
+                        <h3>Proposal</h3>
+                        <p>Intimate, romantic settings designed to create the perfect moment.</p>
+                        <a href="gallery.html#proposals" class="project-link">View More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                 <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/concert6.jpeg" alt="Concerts / Live Recording">
+                    </div>
+                    <div class="project-info">
+                        <h3>Concerts / Live Recording</h3>
+                        <p>Dynamic stage designs and lighting for live performances and recordings.</p>
+                        <a href="gallery.html#concerts" class="project-link">View More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="gallery.html" class="btn">View Full Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <p>Learn more about my background, approach to design, and passion for creating beautiful spaces.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="images/visioprop-logo.png" alt="Melchisedeck Nsuka - Decor Designer">
+                </div>
+                <div class="about-text">
+                    <h3>Creating Beautiful Spaces Since 2015</h3>
+                    <p>Hello! I'm Melchisedeck Nsuka, a passionate Set Designer & Decorator with over 6 years of experience in bringing thoughts, imaginations, and ideas to life. My journey with Visio came about during COVID-19 — the long hours at home made me bring out my creative side, and I got to pursue my talent and skills with my Mentor Romeo Praise. He taught me about decor and set design.</p>
+                    <p>I believe that great design should be both beautiful and functional. That's why my approach is to understand your preferences, your ideas, those thoughts you can't form into words — but I execute and create spaces that are uniquely yours. From music video sets to wedding receptions, birthday parties to concert stages, I take pride in every project and strive to exceed expectations with attention to detail and personalized service to create everlasting memories.</p>
+                    <a href="contact.html" class="btn">Let's Work Together</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section - COMPLETELY UPDATED with your exact services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Services</h2>
+                <p>Specialized set design and decor for every occasion — from the studio to the stage.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Music Video Sets</h3>
+                    <p>Immersive, concept-driven environments that bring your musical vision to life. From urban lofts to fantasy landscapes, I design sets that captivate and photograph beautifully.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-camera-retro"></i>
+                    </div>
+                    <h3>Photoshoot Setups</h3>
+                    <p>Stylish, on-brand backgrounds and scenes for fashion, product, portrait, and editorial photography. Every detail curated to make your subject pop.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Wedding Receptions</h3>
+                    <p>Romantic, elegant decor that sets the tone for your special day. Floral arrangements, lighting, table settings — everything to create a magical atmosphere.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>Birthday Parties</h3>
+                    <p>Fun, personalized themes for milestone birthdays, kids' parties, or surprise celebrations. I create joyful, Instagram-worthy environments tailored to the guest of honor.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Proposals</h3>
+                    <p>Intimate, breathtaking setups for that once-in-a-lifetime moment. Whether it's a private rooftop, beach, or cozy indoor setting, I design the perfect romantic scene.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Concert & Live Recording</h3>
+                    <p>Dynamic stage designs, lighting concepts, and backdrops for live performances, album recording sessions, and music events. Engineered to impress both live and on camera.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Space?</h2>
+            <p>Whether you're planning a music video, a wedding, or a live concert, I'm here to help bring your vision to life with beautiful, functional decor that reflects your unique style.</p>
+            <a href="contact.html" class="btn">Start Your Project</a>
+            <a href="gallery.html" class="btn btn-outline">Browse Gallery</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <img src="images/visioprop-logo.png" alt="">
+                    <!-- <h3>VisioProp Decor</h3> -->
+                    <!-- <p>Creating beautiful, functional spaces for music videos, photoshoots, weddings, and live events.</p> -->
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/visio_prop?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@visio_prop?is_from_webapp=1&sender_device=pc"><i class="fab fa-tiktok"></i></a>
+                        <a href="mailto:visioprops@gmail.com"><i class="far fa-envelope"></i></a>
+                        <a href="https://wa.me/+27 68 410 5830"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.threads.com/@visio_prop"><i class="fa-brands fa-threads"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Design Street, Creative City</li>
+                        <li><i class="fas fa-phone"></i> 068 410 5830</li>
+                        <li><i class="fas fa-envelope"></i> visioprops@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+           <div class="copyright">
+            <p>&copy; <span id="copyright-year">2026</span> VisioProp Decor. All rights reserved. Designed by Loua.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav').classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                // Skip if href is just "#"
+                if(this.getAttribute('href') === '#') return;
+                
+                // Don't prevent default for external links
+                if(this.getAttribute('href').includes('.html')) return;
+                
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+    // Auto-update copyright year
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

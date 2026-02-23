@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisioProp Gallery | Set Design Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #8B7355; /* Earthy brown */
+            --secondary-color: #F5F1E8; /* Cream */
+            --accent-color: #4A4A3C; /* Dark gray/green */
+            --light-color: #FFFFFF;
+            --text-color: #333333;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation (matching index) */
+        header {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            padding: 0;
+            margin: 0;
+        }
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--light-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--light-color);
+            cursor: pointer;
+        }
+
+        /* Page Header with new overlay to match index */
+        .page-header {
+            height: 50vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1153&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light-color);
+            margin-top: 80px;
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--light-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 0 0 80px;
+        }
+
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 10px 25px;
+            margin: 5px 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--text-color);
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 350px;
+            position: relative;
+            background-color: var(--light-color);
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            pointer-events: none; /* ensures click goes to item */
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 25px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .overlay h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .overlay p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 5px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-caption {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary-color);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            transition: color 0.3s;
+        }
+
+        .lightbox-nav:hover {
+            color: var(--primary-color);
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        /* Back to Home */
+        .back-home {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Footer (matching index) */
+        footer {
+            background-color: var(--accent-color);
+            color: var(--light-color);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--light-color);
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            nav ul li a {
+                color: var(--text-color);
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                padding: 10px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation (matching index) -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo"><img src="images/visioprop-logo.png" alt="VisioProp Logo"></a>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>VisioProp Portfolio</h1>
+            <p>Explore my collection of set designs and decor — from music videos and photoshoots to weddings, proposals, and live concerts.</p>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-filter">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="music">Music Videos</button>
+                <button class="filter-btn" data-filter="photoshoot">Photoshoots</button>
+                <!-- <button class="filter-btn" data-filter="wedding">Weddings</button> -->
+                <button class="filter-btn" data-filter="birthday">Birthdays</button>
+                <button class="filter-btn" data-filter="proposal">Proposals</button>
+                <button class="filter-btn" data-filter="concert">Concerts</button>
+            </div>
+            
+            <div class="gallery-grid" id="galleryContainer"></div>
+            
+            <div class="back-home">
+                <a href="index.html" class="btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                <a href="contact.html" class="btn btn-outline" style="margin-left: 10px; border-color: var(--primary-color); color: var(--primary-color);">Inquire</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <span class="lightbox-nav prev" id="lightboxPrev">&#10094;</span>
+        <span class="lightbox-nav next" id="lightboxNext">&#10095;</span>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <!-- Footer (matching index) -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>VisioProp Decor</h3>
+                    <p>Creating beautiful, functional spaces for music videos, photoshoots, weddings, and live events.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-houzz"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Design Street, Creative City</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> hello@visioprop.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 VisioProp Decor. All rights reserved. Designed with passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav').classList.remove('active');
+            });
+        });
+
+        // Gallery Data – Unique titles & descriptions tailored to filename/category
+        const galleryData = [
+            // Music Videos
+            { img: "images/musicshoot1.jpeg", category: "music", title: "Neo-Soul Session", description: "Warm earth tones and vintage textures for an intimate vibe." },
+            { img: "images/musicshoot2.jpeg", category: "music", title: "Urban Lo-Fi", description: "Raw brick and moody lighting for a modern music video." },
+            { img: "images/musicshoot3.jpeg", category: "music", title: "Acoustic Live", description: "Soft drapes and rustic props for stripped-back performances." },
+            { img: "images/musicshoot4.jpeg", category: "music", title: "R&B Glam", description: "Velvet furnishings and gold accents for a luxe look." },
+            { img: "images/musicshoot5.webp", category: "music", title: "Indie Folk", description: "Whimsical greenery and vintage instruments." },
+            { img: "images/musicshoot6.jpeg", category: "music", title: "Hip-Hop Edge", description: "Street art backdrop with industrial elements." },
+            { img: "images/musicshoot7.jpeg", category: "music", title: "Soulful Evening", description: "Candlelit ambiance and rich textures." },
+
+            // Photoshoots
+            { img: "images/photoshoot1.PNG", category: "photoshoot", title: "High Fashion Editorial", description: "Minimalist geometry with dramatic shadows." },
+            { img: "images/photoshoot2.PNG", category: "photoshoot", title: "Urban Chic", description: "City loft aesthetic with statement furniture." },
+            { img: "images/photoshoot3.PNG", category: "photoshoot", title: "Natural Light Portrait", description: "Airy curtains and soft pastels." },
+            { img: "images/photoshoot4.PNG", category: "photoshoot", title: "Avant-Garde Studio", description: "Bold colors and sculptural props." },
+            
+            // Birthdays
+            { img: "images/birthday1.jpeg", category: "birthday", title: "Golden Milestone", description: "Elegant gold & white for a 50th celebration." },
+            { img: "images/birthday2.jpeg", category: "birthday", title: "Tropical Fiesta", description: "Lush greenery and vibrant floral arrangements." },
+            { img: "images/birthday3.jpeg", category: "birthday", title: "Enchanted Forest", description: "Whimsical woodland theme for a kids' party." },
+            { img: "images/birthday4.jpeg", category: "birthday", title: "Rustic Chic", description: "Mason jars, burlap, and fairy lights." },
+            { img: "images/birthday5.jpeg", category: "birthday", title: "Neon Glow", description: "Blacklight-reactive decor for a teen bash." },
+            
+            // Proposals
+            { img: "images/proposal1.jpeg", category: "proposal", title: "Secret Garden", description: "Intimate archway with roses and candles." },
+            { img: "images/proposal2.jpeg", category: "proposal", title: "Sunset Beach", description: "Driftwood and shells along a candlelit path." },
+            { img: "images/proposal3.jpg", category: "proposal", title: "Skyline Rooftop", description: "City lights with elegant lounge setup." },
+            
+            // Concerts
+            { img: "images/concert1.jpeg", category: "concert", title: "Rock Energy", description: "Heavy textures and dynamic light rigs." },
+            { img: "images/concert2.jpeg", category: "concert", title: "Jazz Lounge", description: "Speakeasy vibe with velvet and brass." },
+            { img: "images/concert3.jpeg", category: "concert", title: "EDM Explosion", description: "LED screens and futuristic podiums." },
+            { img: "images/concert4.jpeg", category: "concert", title: "Acoustic Unplugged", description: "Cozy rug-and-lamp setup." },
+            { img: "images/concert5.jpeg", category: "concert", title: "Orchestral Grand", description: "Elegant music stands and dramatic draping." },
+            { img: "images/concert6.jpeg", category: "concert", title: "Indie Band Loft", description: "Exposed brick and vintage amps." },
+            { img: "images/concert7.jpeg", category: "concert", title: "Festival Main Stage", description: "Large-scale art installations." },
+            { img: "images/concert8.jpeg", category: "concert", title: "Intimate Club Night", description: "Moody uplighting and sleek bars." },
+            
+            // Additional fallback with unique text
+            { img: "images/photoshoot1.PNG", category: "photoshoot", title: "Fashion Lookbook", description: "Clean white backdrop with modern shapes." },
+            { img: "images/birthday2.jpeg", category: "birthday", title: "Confetti Celebration", description: "Colorful balloon installations." },
+            { img: "images/proposal2.jpeg", category: "proposal", title: "Woodland Surprise", description: "Floating candles and flower petals." },
+            { img: "images/concert2.jpeg", category: "concert", title: "Chamber Ensemble", description: "Elegant staging with string lights." }
+        ];
+
+        // Populate gallery
+        const galleryContainer = document.getElementById('galleryContainer');
+        let currentItems = []; // store currently filtered items for lightbox navigation
+        
+        function renderGallery(filter = 'all') {
+            galleryContainer.innerHTML = '';
+            
+            const filteredData = filter === 'all' 
+                ? galleryData 
+                : galleryData.filter(item => item.category === filter);
+            
+            currentItems = filteredData; // update for lightbox navigation
+            
+            if (filteredData.length === 0) {
+                galleryContainer.innerHTML = '<p style="text-align: center; grid-column: 1/-1; padding: 40px;">No projects in this category yet. Check back soon!</p>';
+                return;
+            }
+            
+            filteredData.forEach((item, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.dataset.index = index; // store index for lightbox
+                galleryItem.dataset.category = item.category;
+                
+                const categoryDisplay = {
+                    'music': 'Music Video',
+                    'photoshoot': 'Photoshoot',
+                    'wedding': 'Wedding',
+                    'birthday': 'Birthday',
+                    'proposal': 'Proposal',
+                    'concert': 'Concert'
+                }[item.category] || item.category;
+                
+                galleryItem.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}" onerror="this.src='https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=958&q=80'">
+                    <div class="overlay">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        <span class="category-tag">${categoryDisplay}</span>
+                    </div>
+                `;
+                
+                // Click handler for lightbox
+                galleryItem.addEventListener('click', function(e) {
+                    const idx = parseInt(this.dataset.index);
+                    openLightbox(idx);
+                });
+                
+                galleryContainer.appendChild(galleryItem);
+            });
+        }
+        
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // prevent scrolling
+        }
+
+        function updateLightbox() {
+            const item = currentItems[currentIndex];
+            lightboxImg.src = item.img;
+            lightboxImg.alt = item.title;
+            lightboxCaption.innerHTML = `<strong>${item.title}</strong> — ${item.description}`;
+            
+            // Handle prev/next visibility
+            lightboxPrev.style.display = currentItems.length > 1 ? 'block' : 'none';
+            lightboxNext.style.display = currentItems.length > 1 ? 'block' : 'none';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function prevImage() {
+            if (currentItems.length === 0) return;
+            currentIndex = (currentIndex - 1 + currentItems.length) % currentItems.length;
+            updateLightbox();
+        }
+
+        function nextImage() {
+            if (currentItems.length === 0) return;
+            currentIndex = (currentIndex + 1) % currentItems.length;
+            updateLightbox();
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', prevImage);
+        lightboxNext.addEventListener('click', nextImage);
+
+        // Close lightbox with escape key
+        document.addEventListener('keydown', function(e) {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'ArrowRight') nextImage();
+        });
+
+        // Close when clicking outside the image (on background)
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Initialize gallery
+        renderGallery();
+        
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                const filterValue = this.getAttribute('data-filter');
+                renderGallery(filterValue);
+            });
+        });
+
+        // Check for URL hash to filter gallery on page load
+        window.addEventListener('load', function() {
+            const hash = window.location.hash.substring(1);
+            const validCategories = ['music', 'photoshoot', 'wedding', 'birthday', 'proposal', 'concert'];
+            if (hash && validCategories.includes(hash)) {
+                const button = document.querySelector(`.filter-btn[data-filter="${hash}"]`);
+                if (button) button.click();
+            }
+        });
+    </script>
+</body>
+</html>
